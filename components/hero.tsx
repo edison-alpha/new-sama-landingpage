@@ -5,7 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { ChevronRight } from "lucide-react";
 import { APP_URL, DOCS_URL, EASE, GhostButton, PrimaryButton } from "@/components/ui";
 
-const HEAD = ["Swap stock for stock,", "wallet to wallet"];
+const HEAD = ["Someone wants", "what you’re selling"];
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -63,8 +63,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
           className="mx-auto mt-6 max-w-[32rem] text-[16px] leading-[1.6] text-ink2"
         >
-          Sign once to sell one tokenized stock for another. SAMA finds the wallets that want the other side and
-          settles every leg together, at one reference price, with no pool in between.
+          SAMA finds wallets whose rebalances mirror yours and swaps tokenized stocks directly between you, in scheduled rounds. Anything unmatched stays in your wallet.
         </motion.p>
 
         <motion.div
