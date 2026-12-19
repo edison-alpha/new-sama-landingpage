@@ -111,6 +111,8 @@ export function Hero() {
               />
             </div>
           </div>
+          {/* fade the bottom of the frame into the page */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] rounded-b-[28px] bg-[linear-gradient(180deg,rgba(11,11,13,0)_0%,rgba(11,11,13,0.35)_30%,rgba(11,11,13,0.72)_58%,rgba(11,11,13,0.93)_82%,#0b0b0d_100%)]" />
         </motion.div>
       </div>
     </section>
