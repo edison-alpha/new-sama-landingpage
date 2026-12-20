@@ -36,6 +36,17 @@ const COLUMNS = [
     ],
   },
   {
+    h: "Guides",
+    l: [
+      ["Solana rebalancing", "/solana-portfolio-rebalancing"],
+      ["What is rebalancing", "/what-is-portfolio-rebalancing"],
+      ["Rebalancing bands", "/rebalancing-bands-explained"],
+      ["Tokenized stocks", "/tokenized-stocks-on-solana"],
+      ["Swap xStocks", "/swap-tokenized-stocks-solana"],
+      ["Bahasa Indonesia", "/rebalance-portofolio-saham-solana"],
+    ],
+  },
+  {
     h: "Resources",
     l: [
       ["Security", `${DOCS_URL}/security/`],
@@ -61,7 +72,7 @@ export function Footer() {
         <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-white/10 to-white/25" />
         <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-white/10 to-white/25" />
         {/* Call to action + links */}
-        <div className="grid gap-14 px-6 pb-20 pt-56 sm:px-10 sm:pt-80 lg:grid-cols-[1fr_1.35fr] lg:gap-10">
+        <div className="grid gap-14 px-6 pb-20 pt-56 sm:px-10 sm:pt-80 lg:grid-cols-[0.8fr_1.6fr] lg:gap-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -89,7 +100,7 @@ export function Footer() {
             </div>
           </motion.div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
             {COLUMNS.map((c) => (
               <div key={c.h}>
                 <p className="text-[14px] text-white/60">{c.h}</p>

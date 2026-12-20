@@ -1,0 +1,25 @@
+# SAMA
+
+> SAMA is a Solana rebalancing and swap protocol for tokenized stocks (xStocks such as NVDAx, TSLAx, AAPLx, SPYx, QQQx). Users rebalance a portfolio to a target mix, or swap one stock for another, with one signature per order. SAMA matches orders wallet to wallet in scheduled rounds at one CoinGecko reference price, and only the unmatched part goes to a pool. Non-custodial. Live on Solana devnet; not on mainnet; not externally audited. Not investment advice.
+
+## Key facts
+- Rebalancing uses bands: a holding is out of band when its drift exceeds the wider of 5 percentage points or 20% of its own target.
+- USDC is the cash leg of every plan. Each order carries a minimum receive (reference price less 1% slippage) that the program enforces.
+- Matches can be direct pairs or rings of up to four wallets, settled atomically in one transaction.
+- A one-year backtest found rebalancing beat buy and hold by a small margin and mainly reduced trade count; it did not reduce volatility.
+
+## Pages
+- [Home](https://samafi.xyz/)
+- [Solana portfolio rebalancing](https://samafi.xyz/solana-portfolio-rebalancing)
+- [What is portfolio rebalancing](https://samafi.xyz/what-is-portfolio-rebalancing)
+- [Rebalancing bands explained](https://samafi.xyz/rebalancing-bands-explained)
+- [How to rebalance tokenized stocks](https://samafi.xyz/how-to-rebalance-tokenized-stocks)
+- [Tokenized stocks on Solana](https://samafi.xyz/tokenized-stocks-on-solana)
+- [Swap tokenized stocks on Solana](https://samafi.xyz/swap-tokenized-stocks-solana)
+- [Peer-to-peer rebalancing](https://samafi.xyz/peer-to-peer-rebalancing)
+- [SAMA vs a liquidity pool swap](https://samafi.xyz/sama-vs-pool-swap)
+- [Rebalance portofolio saham Solana (Bahasa Indonesia)](https://samafi.xyz/rebalance-portofolio-saham-solana)
+
+## Docs and app
+- [Documentation](https://docs.samafi.xyz)
+- [App (devnet)](https://app.samafi.xyz)

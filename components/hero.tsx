@@ -61,9 +61,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
-          className="mx-auto mt-6 max-w-[32rem] text-[16px] leading-[1.6] text-ink2"
+          className="mx-auto mt-6 max-w-[34rem] text-[16px] leading-[1.6] text-ink2"
         >
-          SAMA finds wallets whose rebalances mirror yours and swaps tokenized stocks directly between you, in scheduled rounds. Anything unmatched stays in your wallet.
+          SAMA is a Solana portfolio rebalancer for tokenized stocks. It finds wallets whose rebalances mirror yours and swaps xStocks like NVDAx and TSLAx directly between you, in scheduled rounds. Anything unmatched stays in your wallet.
         </motion.p>
 
         <motion.div

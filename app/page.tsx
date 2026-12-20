@@ -8,10 +8,14 @@ import { Why, Faq } from "@/components/trust";
 import { Clock, Arc } from "@/components/rhythm";
 import { Footer } from "@/components/closing";
 import { MotionRoot } from "@/components/motion-root";
+import { JsonLd } from "@/components/jsonld";
+import { Guides } from "@/components/guides";
+import { homeSchema } from "@/lib/schema";
 
 export default function Page() {
   return (
     <MotionRoot>
+      <JsonLd data={homeSchema()} />
       <Nav />
       <main>
         <Hero />
@@ -22,6 +26,7 @@ export default function Page() {
         <Clock />
         <Why />
         <Faq />
+        <Guides />
         <Arc />
       </main>
       <Footer />
