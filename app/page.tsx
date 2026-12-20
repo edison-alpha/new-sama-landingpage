@@ -10,6 +10,7 @@ import { Footer } from "@/components/closing";
 import { MotionRoot } from "@/components/motion-root";
 import { JsonLd } from "@/components/jsonld";
 import { Guides } from "@/components/guides";
+import { About } from "@/components/about";
 import { homeSchema } from "@/lib/schema";
 
 export default function Page() {
@@ -20,6 +21,7 @@ export default function Page() {
       <main>
         <Hero />
         <Opportunity />
+        <About />
         <How />
         <Features />
         <Products />

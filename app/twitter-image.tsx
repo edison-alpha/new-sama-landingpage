@@ -26,10 +26,10 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, letterSpacing: -2, display: "flex" }}>
-            Rebalance tokenized stocks on Solana
+            Find the other side of your rebalance
           </div>
           <div style={{ fontSize: 32, color: "#a9a9a4", display: "flex" }}>
-            One signature. Matched wallet to wallet at one fair price.
+            Matched wallet to wallet on Solana, at one fair price.
           </div>
         </div>
         <div style={{ fontSize: 28, color: "#ff8a5c", display: "flex" }}>samafi.xyz</div>

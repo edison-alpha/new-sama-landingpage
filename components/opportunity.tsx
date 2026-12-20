@@ -214,7 +214,7 @@ function SamaRoute() {
       </Panel>
       <Points
         good
-        items={["Stock to stock, directly", "Every leg settles in one transaction", "Each ring checkable on-chain; anything unmatched stays in your wallet"]}
+        items={["The other side of your rebalance, found for you", "Every leg settles in one transaction", "Each ring checkable on-chain; anything unmatched stays in your wallet"]}
       />
     </div>
   );

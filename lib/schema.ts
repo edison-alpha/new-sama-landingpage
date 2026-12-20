@@ -1,5 +1,5 @@
 import { FAQ } from "@/lib/faq";
-import { APP_ORIGIN, BRAND, DOCS_ORIGIN, HOME_DESCRIPTION, KEYWORDS, SITE_URL, SUPPORT_EMAIL, absolute } from "@/lib/seo";
+import { APP_ORIGIN, BRAND, DEFINITION, GITHUB_URL, DOCS_ORIGIN, HOME_DESCRIPTION, KEYWORDS, SITE_URL, SUPPORT_EMAIL, absolute } from "@/lib/seo";
 
 /** schema.org graph for the home page: organization, website, the app itself and the FAQ. */
 export function homeSchema() {
@@ -15,7 +15,9 @@ export function homeSchema() {
         url: SITE_URL,
         logo: absolute("/brand/sama-mark-orange.svg"),
         email: SUPPORT_EMAIL,
-        description: HOME_DESCRIPTION,
+        sameAs: [GITHUB_URL, DOCS_ORIGIN, APP_ORIGIN],
+        slogan: "Find the other side of your rebalance",
+        description: DEFINITION,
         knowsAbout: [
           "Portfolio rebalancing",
           "Solana",
@@ -45,7 +47,7 @@ export function homeSchema() {
         url: APP_ORIGIN,
         installUrl: APP_ORIGIN,
         softwareHelp: DOCS_ORIGIN,
-        description: HOME_DESCRIPTION,
+        description: DEFINITION,
         keywords: KEYWORDS.slice(0, 40).join(", "),
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         publisher: { "@id": org },

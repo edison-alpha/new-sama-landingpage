@@ -321,7 +321,7 @@ export const GUIDES: Guide[] = [
         p: ["The appeal is practical."],
         list: [
           "Settlement in seconds from a self-custody wallet.",
-          "USDC as the cash leg, so swapping stock for stock needs no brokerage account.",
+          "USDC as the cash leg, so moving between stocks needs no brokerage account.",
           "Programmatic access: the same tokens can be read, swapped and verified by software.",
         ],
       },
@@ -354,13 +354,13 @@ export const GUIDES: Guide[] = [
   {
     slug: "swap-tokenized-stocks-solana",
     lang: "en",
-    title: "Swap Tokenized Stocks on Solana: NVDAx to TSLAx, One Signature",
+    title: "Swap Tokenized Stocks on Solana by Finding the Other Side",
     description:
       "Swap one tokenized stock for another on Solana, wallet to wallet, at one reference price. How SAMA swaps xStocks with a minimum receive you control.",
     h1: "Swap tokenized stocks on Solana, wallet to wallet",
     kicker: "Swap",
     intro:
-      "Sell one tokenized stock and receive another in a single signature. SAMA first looks for a wallet that wants the opposite trade, so you do not pay a pool's spread twice.",
+      "A swap in SAMA is one half of a rebalance: you sell one tokenized stock to receive another, and SAMA first looks for the wallet on the other side. When it finds one, you trade with each other at one reference price and do not pay a pool's spread twice.",
     keywords: [
       "swap tokenized stocks",
       "swap stock for stock on Solana",

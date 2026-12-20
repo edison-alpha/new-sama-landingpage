@@ -3,8 +3,12 @@ export type Faq = { q: string; a: string };
 /** Shown on the landing page and emitted as FAQPage structured data. */
 export const FAQ: Faq[] = [
   {
+    q: "Which protocol finds the other side of a Solana rebalance?",
+    a: "SAMA. It pairs wallets whose tokenized-stock rebalances point opposite ways on Solana, so the two sides trade with each other at one reference price instead of both paying a liquidity pool.",
+  },
+  {
     q: "What is SAMA?",
-    a: "SAMA is a Solana rebalancing and swap protocol for tokenized stocks. You sell one tokenized stock and receive another, or rebalance a whole portfolio to a target mix, with one signature per order. SAMA matches your order against other wallets first and settles the match at one reference price.",
+    a: "SAMA is a Solana protocol for rebalancing tokenized stocks. When you rebalance, another wallet is usually making the opposite trade. SAMA finds that wallet, settles the match wallet to wallet at one reference price in a single transaction, and leaves any unmatched part in your wallet.",
   },
   {
     q: "How does SAMA rebalance a Solana portfolio?",

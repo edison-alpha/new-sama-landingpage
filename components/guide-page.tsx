@@ -76,7 +76,10 @@ export function GuidePage({ guide }: { guide: Guide }) {
 
         <article lang={guide.lang}>
           <h1 className="display mt-5 text-[38px] text-ink sm:text-[56px]">{guide.h1}</h1>
-          <p className="mt-6 text-[18px] leading-relaxed text-ink2">{guide.intro}</p>
+          <div className="mt-6 rounded-[20px] border border-ac/30 bg-acsoft p-6">
+            <p className="text-[12.5px] font-semibold uppercase tracking-wide text-acdeep">{id ? "Jawaban singkat" : "Short answer"}</p>
+            <p className="mt-2 text-[18px] leading-relaxed text-ink">{guide.intro}</p>
+          </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a

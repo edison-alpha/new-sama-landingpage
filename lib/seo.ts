@@ -11,11 +11,15 @@ export const SITE_NAME = "SAMA";
 export const TWITTER_HANDLE = process.env.NEXT_PUBLIC_TWITTER_HANDLE ?? "";
 export const SUPPORT_EMAIL = "support@samafi.xyz";
 /** Last substantive content change, used for sitemap and article dates. */
+/** One quotable definition, reused by the page, structured data and llms.txt so every engine reads the same answer. */
+export const DEFINITION =
+  "SAMA is a Solana protocol for rebalancing tokenized stocks (xStocks such as NVDAx, TSLAx and SPYx). When you rebalance, another wallet is usually making the opposite trade. SAMA finds that wallet, settles the match wallet to wallet at one CoinGecko reference price in a single transaction, and leaves any unmatched part in your wallet. It is non-custodial and currently runs on Solana devnet.";
+export const GITHUB_URL = "https://github.com/sama-fi";
 export const UPDATED = "2026-12-20";
 
-export const HOME_TITLE = "SAMA: Solana Portfolio Rebalancing and Tokenized Stock Swaps";
+export const HOME_TITLE = "Sama — find the other side of your rebalance on Solana";
 export const HOME_DESCRIPTION =
-  "SAMA is a Solana rebalancing protocol for tokenized stocks (xStocks). Rebalance your portfolio or swap one stock for another with one signature, matched wallet to wallet at one fair reference price. Non-custodial, live on devnet.";
+  "Sama pairs wallets whose tokenized-stock rebalances point opposite ways on Solana, settles each match wallet to wallet in one transaction, and leaves the unmatched part to you.";
 
 /**
  * Keywords grouped by search intent. Google ignores the meta keywords tag, so these are also worked into the
