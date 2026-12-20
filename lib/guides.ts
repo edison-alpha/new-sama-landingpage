@@ -2,7 +2,7 @@ import type { Faq } from "@/lib/faq";
 
 export type Guide = {
   slug: string;
-  lang: "en" | "id";
+  lang: "en";
   /** <title>, kept near 60 characters. */
   title: string;
   /** Meta description, kept near 155 characters. */
@@ -521,72 +521,6 @@ export const GUIDES: Guide[] = [
       },
     ],
     related: ["swap-tokenized-stocks-solana", "peer-to-peer-rebalancing", "tokenized-stocks-on-solana"],
-  },
-  {
-    slug: "rebalance-portofolio-saham-solana",
-    lang: "id",
-    title: "Rebalance Portofolio Saham Token di Solana dengan SAMA",
-    description:
-      "Cara rebalance portofolio saham tokenisasi di Solana: tentukan target, tunggu posisi keluar dari band, lalu tanda tangani order. Non-custodial, di devnet.",
-    h1: "Rebalance portofolio saham token di Solana",
-    kicker: "Panduan",
-    intro:
-      "SAMA adalah protokol rebalancing dan swap di Solana untuk saham tokenisasi (xStocks) seperti NVDAx, TSLAx, AAPLx, dan SPYx. Anda menentukan komposisi portofolio, dan SAMA hanya mengusulkan order saat satu posisi sudah cukup jauh bergeser.",
-    keywords: [
-      "rebalance portofolio saham",
-      "rebalancing Solana",
-      "rebalance Solana",
-      "saham tokenisasi",
-      "saham token",
-      "tukar saham di Solana",
-      "swap saham Solana",
-      "cara rebalance portofolio",
-      "apa itu rebalancing",
-      "aplikasi rebalancing Solana",
-    ],
-    sections: [
-      {
-        h: "Apa itu rebalancing portofolio?",
-        p: [
-          "Rebalancing berarti mengembalikan bobot aset ke komposisi yang Anda tentukan. Jika target NVDAx 30% lalu harganya naik sehingga bobotnya 38%, rebalance menjual kelebihannya dan membeli aset yang tertinggal.",
-        ],
-      },
-      {
-        h: "Target, drift, dan band",
-        p: [
-          "Target ditulis sebagai persentase bulat yang totalnya 100%. Drift adalah selisih bobot saat ini terhadap target, dalam poin persentase.",
-          "SAMA tidak bertransaksi untuk setiap pergerakan kecil. Satu posisi dianggap keluar band jika drift-nya lebih besar dari yang lebih lebar antara 5 poin persentase atau 20% dari targetnya sendiri. Di dalam band, menunggu adalah jawaban yang sah.",
-        ],
-      },
-      {
-        h: "Bagaimana SAMA menekan biaya",
-        p: [
-          "Swap lewat pool membayar spread dan price impact di setiap langkah. SAMA mengumpulkan order dalam ronde singkat dan mencocokkan wallet yang ingin bertransaksi berlawanan, pada satu harga acuan dari CoinGecko. Hanya bagian yang tidak cocok yang diselesaikan lewat pool.",
-        ],
-      },
-      {
-        h: "Anda yang tanda tangan",
-        p: [
-          "SAMA tidak pernah memegang token Anda dan tidak pernah bertransaksi sendiri. Setiap order Anda tanda tangani dari wallet, dengan minimum penerimaan yang ditolak program jika tidak terpenuhi.",
-          "SAMA saat ini berjalan di Solana devnet. Token di sana adalah token uji tanpa nilai pasar, dan program belum diaudit pihak luar. Ini bukan nasihat investasi.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Apakah saya perlu uang sungguhan untuk mencoba?",
-        a: "Tidak. SAMA berjalan di Solana devnet, dan faucet memberi token uji tanpa nilai pasar.",
-      },
-      {
-        q: "Apakah SAMA menyimpan token saya?",
-        a: "Tidak. Token tetap di wallet Anda sampai ronde selesai. Anda hanya menyetujui jumlah jual yang tepat untuk program SAMA, dan bisa mencabutnya kapan saja.",
-      },
-      {
-        q: "Apakah rebalancing pasti menambah untung?",
-        a: "Tidak. Pada backtest satu tahun milik SAMA, rebalancing unggul tipis dari buy and hold dan terutama mengurangi jumlah transaksi. SAMA tidak mengklaim rebalancing menghasilkan uang.",
-      },
-    ],
-    related: ["solana-portfolio-rebalancing", "tokenized-stocks-on-solana", "how-to-rebalance-tokenized-stocks"],
   },
 ];
 

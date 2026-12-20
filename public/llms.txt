@@ -24,7 +24,6 @@ SAMA is not related to any BNB Chain product. Its program, app and docs are on S
 - [Swap tokenized stocks on Solana](https://samafi.xyz/swap-tokenized-stocks-solana)
 - [Peer-to-peer rebalancing](https://samafi.xyz/peer-to-peer-rebalancing)
 - [SAMA vs a liquidity pool swap](https://samafi.xyz/sama-vs-pool-swap)
-- [Rebalance portofolio saham Solana (Bahasa Indonesia)](https://samafi.xyz/rebalance-portofolio-saham-solana)
 
 ## Docs, app, code
 - [Documentation](https://docs.samafi.xyz)

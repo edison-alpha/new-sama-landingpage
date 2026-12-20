@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: guide.title,
       description: guide.description,
       siteName: BRAND,
-      locale: guide.lang === "id" ? "id_ID" : "en_US",
+      locale: "en_US",
     },
     twitter: { card: "summary_large_image", title: guide.title, description: guide.description },
   };

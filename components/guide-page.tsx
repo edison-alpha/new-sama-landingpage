@@ -7,7 +7,7 @@ import { APP_ORIGIN, BRAND, DOCS_ORIGIN, SITE_URL, UPDATED, absolute } from "@/l
 export function GuidePage({ guide }: { guide: Guide }) {
   const url = absolute(`/${guide.slug}`);
   const related = guide.related.map(guideBySlug).filter((g): g is Guide => Boolean(g));
-  const id = guide.lang === "id";
+  const id = false as boolean;
 
   const schema = [
     {

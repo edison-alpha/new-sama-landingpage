@@ -34,7 +34,7 @@ export function homeSchema() {
         name: BRAND,
         description: HOME_DESCRIPTION,
         publisher: { "@id": org },
-        inLanguage: ["en", "id"],
+        inLanguage: "en",
       },
       {
         "@type": "SoftwareApplication",

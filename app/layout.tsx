@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "finance",
-  alternates: { canonical: "/", languages: { en: "/", id: "/rebalance-portofolio-saham-solana", "x-default": "/" } },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     locale: "en_US",
-    alternateLocale: ["id_ID"],
   },
   twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION },
   robots: {

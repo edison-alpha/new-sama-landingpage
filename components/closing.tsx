@@ -43,7 +43,6 @@ const COLUMNS = [
       ["Rebalancing bands", "/rebalancing-bands-explained"],
       ["Tokenized stocks", "/tokenized-stocks-on-solana"],
       ["Swap xStocks", "/swap-tokenized-stocks-solana"],
-      ["Bahasa Indonesia", "/rebalance-portofolio-saham-solana"],
     ],
   },
   {
