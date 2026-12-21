@@ -53,29 +53,29 @@ export function Nav() {
         animate={{ y: hidden ? -90 : 0, opacity: hidden ? 0 : 1 }}
         transition={{ duration: hidden ? 0.25 : 0.45, ease: EASE }}
         className={cx(
-          "pointer-events-auto mx-auto flex h-[58px] items-center gap-2 rounded-full border p-1.5 transition-[max-width,background-color,box-shadow,border-color,backdrop-filter] duration-500 ease-out",
+          "pointer-events-auto mx-auto flex h-[46px] items-center gap-1 rounded-full border p-1 transition-[max-width,background-color,box-shadow,border-color,backdrop-filter] duration-500 ease-out",
           stuck
             ? "w-fit max-w-full border-line bg-bg/85 shadow-[0_12px_40px_-12px_rgba(17,17,20,0.28)] backdrop-blur-xl"
             : "w-full max-w-[1120px] border-transparent bg-transparent px-2 shadow-none",
         )}
       >
-        <a href="#top" aria-label="SAMA home" className="relative flex h-12 shrink-0 items-center">
+        <a href="#top" aria-label="SAMA home" className="relative flex h-9 shrink-0 items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/sama-logo-color-on-dark.svg"
             alt="SAMA"
-            className={cx("h-[22px] w-auto pl-3 pr-2 transition-all duration-500", stuck ? "pointer-events-none absolute left-0 scale-75 opacity-0" : "opacity-100")}
+            className={cx("h-[20px] w-auto pl-3 pr-2 transition-all duration-500", stuck ? "pointer-events-none absolute left-0 scale-75 opacity-0" : "opacity-100")}
           />
           <span
             className={cx(
-              "absolute left-0 grid size-12 place-items-center rounded-full bg-ac shadow-[inset_0_-6px_12px_rgba(140,30,0,0.35)] transition-all duration-500",
+              "absolute left-0 grid size-9 place-items-center rounded-full bg-ac shadow-[inset_0_-6px_12px_rgba(140,30,0,0.35)] transition-all duration-500",
               stuck ? "scale-100 opacity-100" : "pointer-events-none scale-50 opacity-0",
             )}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/sama-mark-white.svg" alt="" className="h-[18px] w-auto" />
+            <img src="/brand/sama-mark-white.svg" alt="" className="h-[14px] w-auto" />
           </span>
-          <span className={cx("transition-[width] duration-500", stuck ? "w-12" : "w-0")} />
+          <span className={cx("transition-[width] duration-500", stuck ? "w-9" : "w-0")} />
         </a>
 
         <ul className={cx("hidden items-center justify-center md:flex", !stuck && "flex-1")}>
@@ -84,7 +84,7 @@ export function Nav() {
               <a
                 href={l.href}
                 {...external(l.href)}
-                className="whitespace-nowrap rounded-full px-3.5 py-2 text-[14.5px] font-medium text-ink transition-colors hover:bg-wash2"
+                className="whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-medium text-ink transition-colors hover:bg-wash2"
               >
                 {l.label}
               </a>
@@ -95,7 +95,7 @@ export function Nav() {
 
         <a
           href={APP_URL}
-          className="inline-flex h-12 shrink-0 items-center rounded-full bg-ac px-5 text-[14.5px] font-semibold text-white shadow-[inset_0_-6px_12px_rgba(140,30,0,0.3)] transition-colors hover:bg-acdeep"
+          className="ml-1 inline-flex h-9 shrink-0 items-center rounded-full bg-ac px-4 text-[13.5px] font-semibold text-white shadow-[inset_0_-6px_12px_rgba(140,30,0,0.3)] transition-colors hover:bg-acdeep"
         >
           Launch app
         </a>
@@ -104,9 +104,9 @@ export function Nav() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="grid size-12 shrink-0 place-items-center rounded-full text-ink hover:bg-wash2 md:hidden"
+          className="grid size-9 shrink-0 place-items-center rounded-full text-ink hover:bg-wash2 md:hidden"
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? <X className="size-4" /> : <Menu className="size-4" />}
         </button>
       </motion.nav>
 

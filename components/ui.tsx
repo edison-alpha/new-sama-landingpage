@@ -92,13 +92,13 @@ export function PrimaryButton({
     <a
       href={href}
       className={cx(
-        "group relative inline-flex h-12 items-center gap-1.5 overflow-hidden rounded-full bg-ac px-6 text-[15px] font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-acdeep active:scale-[0.98]",
+        "group relative inline-flex h-[52px] items-center gap-3 overflow-hidden rounded-full bg-ac pl-7 pr-5 text-[17px] font-medium tracking-[-0.03em] text-white shadow-[inset_0_0_18px_rgba(255,255,255,0.14),inset_0_-4px_10px_rgba(140,30,0,0.25)] transition-[background-color,transform] duration-200 hover:bg-acdeep active:scale-[0.98]",
         className,
       )}
     >
       {children}
-      {arrow === "chevron" && <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />}
-      {arrow === "right" && <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />}
+      {arrow === "chevron" && <ChevronRight strokeWidth={2.5} className="size-5 transition-transform group-hover:translate-x-0.5" />}
+      {arrow === "right" && <ArrowRight strokeWidth={2.5} className="size-5 transition-transform group-hover:translate-x-0.5" />}
     </a>
   );
 }
@@ -120,13 +120,12 @@ export function GhostButton({
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
       className={cx(
-        "group inline-flex h-12 items-center gap-1.5 rounded-full px-6 text-[15px] font-semibold transition-colors duration-200 active:scale-[0.98]",
+        "inline-flex h-[52px] items-center rounded-full px-8 text-[17px] font-medium tracking-[-0.03em] transition-colors duration-200 active:scale-[0.98]",
         dark ? "bg-white/15 text-white hover:bg-white/25" : "bg-wash2 text-ink hover:bg-line",
         className,
       )}
     >
       {children}
-      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
     </a>
   );
 }

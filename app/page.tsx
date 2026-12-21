@@ -23,9 +23,11 @@ export default function Page() {
         <Features />
         <Products />
         <Clock />
-        <Why />
-        <Faq />
-        <Arc />
+        <div className="light">
+          <Why />
+          <Faq />
+          <Arc />
+        </div>
       </main>
       <Footer />
     </MotionRoot>

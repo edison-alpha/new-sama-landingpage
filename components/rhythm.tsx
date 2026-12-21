@@ -1,95 +1,129 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useAnimationFrame, useReducedMotion } from "motion/react";
-import { APP_URL, EASE, PrimaryButton, Reveal, TOKEN_FILE, Token, type Sym } from "@/components/ui";
+import { motion, useAnimationFrame, useMotionTemplate, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { APP_URL, PrimaryButton, Reveal, TOKEN_FILE, Token, type Sym } from "@/components/ui";
 
 const ROW_A: Sym[] = ["NVDAx", "TSLAx", "AAPLx", "MSFTx", "GOOGLx", "AMZNx", "METAx", "AMDx", "COINx", "PLTRx"];
 const ROW_B: Sym[] = ["SPYx", "QQQx", "NFLXx", "ORCLx", "AVGOx", "JNJx", "UNHx", "XOMx", "CVXx", "USDC"];
 
-function Row({ list, rev, size }: { list: Sym[]; rev?: boolean; size: number }) {
+function Row({ list, size, rowRef }: { list: Sym[]; size: number; rowRef: React.Ref<HTMLDivElement> }) {
   const items = [...list, ...list];
   return (
-    <div className="flex w-max items-center gap-8 sm:gap-12" style={{ animationName: undefined }}>
-      <div className={`flex w-max items-center gap-8 sm:gap-12 ${rev ? "anim-marquee-rev" : "anim-marquee"}`}>
-        {items.map((s, i) => (
-          <Token key={`${s}-${i}`} s={s} size={size} className="ring-1 ring-white/10" />
-        ))}
-      </div>
+    <div ref={rowRef} className="flex w-max items-center gap-8 will-change-transform sm:gap-12">
+      {items.map((s, i) => (
+        <Token key={`${s}-${i}`} s={s} size={size} className="ring-1 ring-white/10" />
+      ))}
     </div>
   );
 }
 
-/** A round dial with two rows of tokens sliding behind it. */
+/** A round dial with two rows of tokens behind it. Scrolling spins everything faster, then the dial zooms into a blur. */
 export function Clock() {
+  const reduce = useReducedMotion();
   const ticks = Array.from({ length: 60 }, (_, i) => i);
+  const section = useRef<HTMLElement>(null);
+  const rowA = useRef<HTMLDivElement>(null);
+  const rowB = useRef<HTMLDivElement>(null);
+  const minute = useRef<SVGGElement>(null);
+  const hour = useRef<SVGGElement>(null);
+  const state = useRef({ x: 0, min: 110, mult: 1 });
+
+  const { scrollYProgress: raw } = useScroll({ target: section, offset: ["start start", "end end"] });
+  // eased follower so wheel notches never show up as jumps
+  const p = useSpring(raw, { stiffness: 140, damping: 30, mass: 0.5, restDelta: 0.0005 });
+
+  const dialScale = useTransform(p, [0, 0.5, 0.97], [1, 1, 7]);
+  const dialOpacity = useTransform(p, [0, 0.82, 0.98], [1, 1, 0]);
+  const dialBlur = useTransform(p, [0.5, 0.8, 0.97], [0, 0, 24]);
+  const dialFilter = useMotionTemplate`blur(${dialBlur}px)`;
+  const headOpacity = useTransform(p, [0, 0.1], [1, 0]);
+  const rowsOpacity = useTransform(p, [0, 0.75, 0.99], [1, 1, 0]);
+
+  useAnimationFrame((_, delta) => {
+    if (reduce) return;
+    const dt = Math.min(delta, 64) / 1000;
+    const prog = p.get();
+    const target = 1 + 25 * prog + 40 * prog * prog * prog; // calm at the top, a blur by the end
+    const st = state.current;
+    st.mult += (target - st.mult) * (1 - Math.exp(-dt * 4));
+    const mult = st.mult;
+
+    st.min += dt * 6 * mult;
+    minute.current?.setAttribute("transform", `rotate(${st.min} 200 200)`);
+    hour.current?.setAttribute("transform", `rotate(${st.min / 12} 200 200)`);
+
+    st.x += dt * 45 * mult;
+    [rowA.current, rowB.current].forEach((el, k) => {
+      if (!el) return;
+      const half = (el.children[el.children.length / 2] as HTMLElement | undefined)?.offsetLeft ?? 0;
+      if (!half) return;
+      const off = st.x % half;
+      el.style.transform = `translate3d(${k === 0 ? -off : off - half}px,0,0)`;
+    });
+  });
+
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0b0b0d_0%,#0d0f10_24%,#0d0f10_76%,#0b0b0d_100%)] py-40 sm:py-64">
-      <div className="mx-auto max-w-[1120px] px-5">
-        <Reveal className="mx-auto max-w-3xl text-center">
+    <section ref={section} className="relative h-[650vh] bg-[linear-gradient(180deg,#0b0b0d_0%,#0d0f10_24%,#0d0f10_76%,#0b0b0d_100%)]">
+      <div className="sticky top-0 h-screen overflow-hidden">
+        <motion.div style={{ opacity: headOpacity }} className="absolute inset-x-0 top-[11vh] z-10 mx-auto max-w-3xl px-5 text-center">
           <h2 className="display text-[40px] text-white sm:text-[68px]">Every Circle runs on a clock</h2>
           <p className="mx-auto mt-5 max-w-xl text-[16.5px] leading-relaxed text-white/60">
             Pairs open on a timer, orders stay sealed while the round is open, and every round settles with the same
             on-chain checks.
           </p>
-        </Reveal>
-      </div>
-
-      <div className="relative mt-20 sm:mt-32">
-        <div className="space-y-10 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:space-y-20">
-          <Row list={ROW_A} size={104} />
-          <Row list={ROW_B} rev size={104} />
-        </div>
+        </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="absolute left-1/2 top-1/2 size-[260px] -translate-x-1/2 -translate-y-1/2 sm:size-[460px]"
+          style={{ opacity: rowsOpacity }}
+          className="absolute inset-x-0 top-[58%] -translate-y-1/2 space-y-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:space-y-20"
         >
-          <svg viewBox="0 0 400 400" className="size-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]" aria-hidden>
-            <circle cx="200" cy="200" r="198" fill="#f3f0e8" stroke="#d9d4c6" strokeWidth="4" />
-            {ticks.map((i) => {
-              const major = i % 5 === 0;
-              return (
-                <line
-                  key={i}
-                  x1="200"
-                  y1={major ? 20 : 24}
-                  x2="200"
-                  y2={major ? 38 : 31}
-                  stroke={major ? "#6b675d" : "#b8b3a4"}
-                  strokeWidth={major ? 3 : 1.5}
-                  transform={`rotate(${i * 6} 200 200)`}
-                />
-              );
-            })}
-            {[["12", 200, 78], ["3", 322, 211], ["6", 200, 340], ["9", 78, 211]].map(([t, x, y]) => (
-              <text
-                key={t as string}
-                x={x as number}
-                y={y as number}
-                textAnchor="middle"
-                fontSize="34"
-                fill="#a39e8f"
-                fontFamily="Georgia, serif"
-              >
-                {t}
-              </text>
-            ))}
-            <image href="/brand/sama-mark-orange.svg" x="180" y="252" width="40" height="40" opacity="0.4" />
-            <g className="hand hand-slow">
-              <line x1="200" y1="200" x2="200" y2="96" stroke="#7a766b" strokeWidth="8" strokeLinecap="round" />
-            </g>
-            <g className="hand" style={{ animationDuration: "60s" }}>
-              <line x1="200" y1="226" x2="200" y2="60" stroke="#ff4a17" strokeWidth="3" strokeLinecap="round" />
-            </g>
-            <circle cx="200" cy="200" r="9" fill="#ff4a17" />
-            <circle cx="200" cy="200" r="3.5" fill="#f3f0e8" />
-          </svg>
+          <Row list={ROW_A} size={104} rowRef={rowA} />
+          <Row list={ROW_B} size={104} rowRef={rowB} />
         </motion.div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-[58%] flex -translate-y-1/2 justify-center">
+          <motion.div
+            style={{ scale: dialScale, opacity: dialOpacity, filter: dialFilter }}
+            className="size-[260px] will-change-[transform,filter] sm:size-[460px]"
+          >
+            <svg viewBox="0 0 400 400" className="size-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]" aria-hidden>
+              <circle cx="200" cy="200" r="198" fill="#f3f0e8" stroke="#d9d4c6" strokeWidth="4" />
+              {ticks.map((i) => {
+                const major = i % 5 === 0;
+                return (
+                  <line
+                    key={i}
+                    x1="200"
+                    y1={major ? 20 : 24}
+                    x2="200"
+                    y2={major ? 38 : 31}
+                    stroke={major ? "#6b675d" : "#b8b3a4"}
+                    strokeWidth={major ? 3 : 1.5}
+                    transform={`rotate(${i * 6} 200 200)`}
+                  />
+                );
+              })}
+              {[["12", 200, 78], ["3", 322, 211], ["6", 200, 340], ["9", 78, 211]].map(([t, x, y]) => (
+                <text key={t as string} x={x as number} y={y as number} textAnchor="middle" fontSize="34" fill="#a39e8f" fontFamily="Georgia, serif">
+                  {t}
+                </text>
+              ))}
+              <image href="/brand/sama-mark-orange.svg" x="180" y="252" width="40" height="40" opacity="0.4" />
+              <g ref={hour} transform="rotate(9 200 200)">
+                <line x1="200" y1="200" x2="200" y2="96" stroke="#7a766b" strokeWidth="8" strokeLinecap="round" />
+              </g>
+              <g ref={minute} transform="rotate(110 200 200)">
+                <line x1="200" y1="226" x2="200" y2="60" stroke="#ff4a17" strokeWidth="3" strokeLinecap="round" />
+              </g>
+              <circle cx="200" cy="200" r="9" fill="#ff4a17" />
+              <circle cx="200" cy="200" r="3.5" fill="#f3f0e8" />
+            </svg>
+          </motion.div>
+        </div>
       </div>
+      {/* dark page eases into the light sections below */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45vh] bg-gradient-to-b from-transparent to-[#fbfbfa]" />
     </section>
   );
 }

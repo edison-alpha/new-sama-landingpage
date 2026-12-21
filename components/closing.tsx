@@ -64,8 +64,9 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-[linear-gradient(180deg,#ff5a1f_0%,#ff4a17_35%,#e4380a_100%)] text-white">
+
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_15%_55%,rgba(255,170,110,0.4),transparent)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[linear-gradient(180deg,#0b0b0d_0%,rgba(11,11,13,0.97)_10%,rgba(11,11,13,0.9)_20%,rgba(11,11,13,0.78)_30%,rgba(11,11,13,0.62)_42%,rgba(11,11,13,0.45)_54%,rgba(11,11,13,0.3)_65%,rgba(11,11,13,0.17)_76%,rgba(11,11,13,0.07)_88%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[linear-gradient(180deg,#fbfbfa_0%,rgba(251,251,250,0.97)_10%,rgba(251,251,250,0.9)_20%,rgba(251,251,250,0.78)_30%,rgba(251,251,250,0.62)_42%,rgba(251,251,250,0.45)_54%,rgba(251,251,250,0.3)_65%,rgba(251,251,250,0.17)_76%,rgba(251,251,250,0.07)_88%,transparent_100%)]" />
 
       <div className="relative mx-auto max-w-[1360px]">
         <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-white/10 to-white/25" />

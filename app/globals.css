@@ -22,10 +22,26 @@
   --color-card: #151518;
 }
 
+/* Light scope: re-points the colour tokens so everything inside flips to a light page. */
+.light {
+  --color-ink: #111114;
+  --color-ink2: #55555c;
+  --color-ink3: #85858c;
+  --color-line: #e6e6e3;
+  --color-wash: #f4f4f2;
+  --color-wash2: #ececea;
+  --color-acdeep: #e03a0a;
+  --color-acsoft: rgba(255, 74, 23, 0.12);
+  --color-bg: #fbfbfa;
+  --color-card: #ffffff;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
   body {
     @apply bg-bg font-sans text-[15px] leading-normal text-ink antialiased;
@@ -241,4 +257,24 @@
   .hand {
     animation: none;
   }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Hide the page scrollbar; scrolling still works */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
