@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useAnimationFrame, useMotionTemplate, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useAnimationFrame, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { APP_URL, PrimaryButton, Reveal, TOKEN_FILE, Token, type Sym } from "@/components/ui";
 
 const ROW_A: Sym[] = ["NVDAx", "TSLAx", "AAPLx", "MSFTx", "GOOGLx", "AMZNx", "METAx", "AMDx", "COINx", "PLTRx"];
@@ -27,15 +27,25 @@ export function Clock() {
   const rowB = useRef<HTMLDivElement>(null);
   const minute = useRef<SVGGElement>(null);
   const hour = useRef<SVGGElement>(null);
-  const state = useRef({ x: 0, min: 110, mult: 1 });
+  const state = useRef({ x: 0, min: 110, mult: 1, half: [0, 0] });
+
+  // measure one loop width once (and on resize) instead of every frame
+  useEffect(() => {
+    const measure = () => {
+      state.current.half = [rowA.current, rowB.current].map((el) => (el?.children[el.children.length / 2] as HTMLElement | undefined)?.offsetLeft ?? 0);
+    };
+    measure();
+    addEventListener("resize", measure);
+    return () => removeEventListener("resize", measure);
+  }, []);
 
   const { scrollYProgress: raw } = useScroll({ target: section, offset: ["start start", "end end"] });
-  // eased follower so wheel notches never show up as jumps
-  const p = useSpring(raw, { stiffness: 140, damping: 30, mass: 0.5, restDelta: 0.0005 });
+  // Lenis already eases the scroll, so follow it directly
+  const p = raw;
 
-  const dialScale = useTransform(p, [0, 0.5, 0.97], [1, 1, 7]);
+  const dialScale = useTransform(p, [0, 0.5, 0.97], [1, 1, 5]);
   const dialOpacity = useTransform(p, [0, 0.82, 0.98], [1, 1, 0]);
-  const dialBlur = useTransform(p, [0.5, 0.8, 0.97], [0, 0, 24]);
+  const dialBlur = useTransform(p, [0.5, 0.8, 0.97], [0, 0, 14]);
   const dialFilter = useMotionTemplate`blur(${dialBlur}px)`;
   const headOpacity = useTransform(p, [0, 0.1], [1, 0]);
   const rowsOpacity = useTransform(p, [0, 0.75, 0.99], [1, 1, 0]);
@@ -56,7 +66,7 @@ export function Clock() {
     st.x += dt * 45 * mult;
     [rowA.current, rowB.current].forEach((el, k) => {
       if (!el) return;
-      const half = (el.children[el.children.length / 2] as HTMLElement | undefined)?.offsetLeft ?? 0;
+      const half = st.half[k];
       if (!half) return;
       const off = st.x % half;
       el.style.transform = `translate3d(${k === 0 ? -off : off - half}px,0,0)`;
